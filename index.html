@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'">
+<title>Бизнес-пульс · Продажи сети</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="demo.js"></script><script defer src="excel.js"></script><script defer src="app.js"></script>
+</head>
+<body class="dark">
+<header><div class="wrap bar">
+<div class="brand"><i aria-hidden="true"></i>Бизнес-пульс</div><span class="sub">Сеть мебельных салонов</span>
+<div class="themes" role="group" aria-label="Тема"><button id="light" aria-pressed="false">Светлая</button><button id="dark" aria-pressed="true">Тёмная</button></div>
+<button id="demo" class="soft">Демо-данные</button>
+<button id="upload" class="primary">Загрузить Excel</button><input type="file" id="file" accept=".xlsx" hidden>
+</div></header>
+<main class="wrap">
+<div id="error" role="alert"></div>
+<div id="loading" role="status"></div>
+<section id="start">
+<div class="intro"><small>Бизнес-пульс &nbsp; / &nbsp; Продажи сети</small>
+<h1>Как салоны выполнили план?</h1>
+<p>Сравните выручку с планом, найдите отстающие салоны и проверьте, сколько посетителей дошли до заказа.</p>
+<button id="example">Открыть пример</button></div>
+<div class="guide"><h2>Отчёт за один период</h2>
+<p>Загрузите файл .xlsx с одним листом. В первой строке укажите названия столбцов, ниже — по одной строке на салон.</p>
+<strong>Салон · План, ₽ · Факт, ₽ · Трафик · Регистрации · Заказы</strong>
+<p>Средний чек рассчитается автоматически. Данные останутся в браузере до обновления страницы.</p>
+<a id="downloadExample" href="outputs/01a2a352/Салоны.xlsx" download="Салоны.xlsx">Скачать пример Excel ↓</a></div>
+</section>
+<section id="report" hidden>
+<div class="heading"><h1>Продажи сети</h1><span id="source" role="status"></span></div>
+<div id="metrics"></div>
+<div class="visuals">
+<section class="chart"><div class="line"><h2>Продажи по салонам</h2><span class="legend">План</span><span class="legend actual">Факт</span></div>
+<div class="chart-info"><small id="unit"></small><small id="shareHint"></small></div><div id="plot" aria-describedby="shareHint" tabindex="0" role="region" aria-label="План и факт по салонам в порядке отклонения"></div></section>
+<section class="funnel"><h2>Воронка продаж</h2><div id="steps"></div><div id="conversion" class="line"></div></section>
+</div>
+<section id="summary" aria-label="Сводка"></section>
+<section class="comparison">
+<div class="line"><h2>Сравнение салонов</h2><span class="mean-key">Ниже среднего по столбцу</span><span id="priorityKey">Топ-3 по доле в плане с учётом равенства</span>
+<div class="filters"><button id="all" aria-pressed="true"></button><button id="below" aria-pressed="false"></button></div></div>
+<div class="mobile"><button id="reverse">Изменить порядок</button><select aria-label="Сортировка" tabindex="0" id="sort"></select></div>
+<div class="mobile hint">Листайте таблицу вправо, чтобы увидеть воронку и статус →</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Таблица салонов с горизонтальной прокруткой">
+<table><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody><tfoot><tr id="means"></tr><tr id="total"></tr></tfoot></table>
+</div><p id="empty" hidden>Нет салонов ниже плана.</p>
+</section>
+<p id="note" hidden>Прочерк означает, что показатель нельзя рассчитать. Для выполнения нужен ненулевой план, для среднего чека — заказы, для конверсии — посещения или регистрации на исходном этапе.</p>
+</section>
+</main></body></html>

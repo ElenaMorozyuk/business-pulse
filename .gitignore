@@ -1,0 +1,41 @@
+# macOS, editors and local settings
+.DS_Store
+._*
+__MACOSX/
+.idea/
+.vscode/
+*.log
+~$*
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+credentials*.json
+# Node and browser test artifacts
+node_modules/
+playwright-report/
+test-results/
+coverage/
+# Working materials and archives
+*.zip
+/demo_tasks.json
+/AGENTS.md
+/Макеты/*
+!/Макеты/04-light.png
+!/Макеты/04-dark.png
+# Only three demo books
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+/outputs/*
+!/outputs/01a2a352/
+!/outputs/01a2a375/
+/outputs/*/*
+!/outputs/01a2a352/Салоны.xlsx
+!/outputs/01a2a375/01 Цветы — верно.xlsx
+!/outputs/01a2a375/02 Цветы — ошибка.xlsx
